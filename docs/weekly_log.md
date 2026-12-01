@@ -126,5 +126,5 @@ tests, and reran the full 36-test suite successfully. See the
 | Problems and solutions | Week 3 diagrams did not match the implemented system: redrawn with corrected data flow and explicit scope notes. Screenshot capture initially kept all stores selected and the dropdown open: capture script corrected and screenshots retaken. |
 | Tests performed | 37 tests passed again; live Chrome dashboard capture verified; CLI rerun with seed 42; dashboard filter changes confirmed in screenshots. |
 | Evidence | [Report Sections 38-42](report_draft.md), [week08.md](weekly-progress/week08.md), `assets/screenshots/`, `evidence/week-08/`. |
-| Commit | To be recorded after publication. |
+| Commit | [eaa5a47](https://github.com/KaganxSahin/replenishment-decision-quality/commit/eaa5a47): diagrams and evidence; [c2ce15f](https://github.com/KaganxSahin/replenishment-decision-quality/commit/c2ce15f): final report/README. |
 | Next week | Final testing, live end-to-end and self-validation demonstration, submission. |

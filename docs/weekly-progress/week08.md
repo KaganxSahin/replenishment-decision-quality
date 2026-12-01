@@ -10,5 +10,5 @@
 | Evidence | [Final visual evidence, report Section 39](../report_draft.md), `assets/screenshots/`, [CLI output](../../evidence/week-08/cli-run.txt), [37-test output](../../evidence/week-08/tests.txt), capture scripts in `evidence/week-08/`. |
 | Verification | Full suite rerun: 37 tests passed; live dashboard verified in Chrome via automated capture; CLI rerun with seed 42. |
 | Limitations | No new verification claims beyond recorded tests; peer and OS-isolated offline checks remain unperformed. Live guided demonstration remains for Week 9. |
-| Commit | To be recorded after publication. |
+| Commit | [eaa5a47](https://github.com/KaganxSahin/replenishment-decision-quality/commit/eaa5a47): final diagrams and visual evidence; [c2ce15f](https://github.com/KaganxSahin/replenishment-decision-quality/commit/c2ce15f): final report and README. |
 | Next step | Week 9: final testing, live end-to-end and self-validation demonstration, submission. |
