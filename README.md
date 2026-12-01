@@ -1,107 +1,94 @@
-# Replenishment Decision Quality: A Simulation-Based Evaluation and Monitoring Framework for ML-Driven Retail Stock Distribution
+# Replenishment Decision Quality
 
-## Project Description
+A simulation-based evaluation and monitoring framework for ML-driven retail
+stock distribution. Fully synthetic, reproducible, and runnable from this
+repository alone.
 
-Retail chains move products from central warehouses to individual stores every
-day. These distribution decisions are increasingly made by machine-learning-
-driven replenishment systems, which combine sales forecasts with business rules
-such as minimum stock levels, pack sizes, and store priorities.
+## Project Overview
 
-Although such systems produce decisions daily, the *quality* of those decisions
-is rarely measured in a structured way. Forecasts are seldom compared with
-actual sales systematically, and when the shipped quantity differs from the
-forecast, it is difficult to tell whether the cause was a model error, a
-warehouse stock shortage, or a business-rule constraint. Evaluating such a
-system on real production data is also often impossible, because retail data
-is commercially confidential - and even aggregate statistics derived from it
-can be sensitive.
+This project implements an evaluation layer for the complete replenishment
+decision chain: a seeded synthetic retail world, a pluggable forecaster with a
+controlled error-injection emulator, a replenishment simulator, and an
+evaluation framework with CLI and Streamlit dashboard outputs.
 
-This project removes both barriers with a fully self-contained simulation.
-It builds a **synthetic retail world** - a fictional multi-category retail
-chain with stores, products, and a warehouse - whose behaviour is informed
-only by general, publicly known retail domain knowledge (e.g., that demand is
-seasonal, that stores and products differ in popularity), never by any
-confidential dataset. The current pipeline includes a **pluggable forecaster**
-contract and a built-in parametric emulator with controllable bias, noise
-variance, and seasonal drift. An optional statistical/ML model using synthetic
-history is a future extension. A rule-based replenishment simulator turns
-forecasts into daily decisions, and an evaluation framework measures forecasts
-against generated true demand. The current local pipeline runs end to end from
-one CLI command, with no database, external data file, or real data of any kind.
-Cause labels are heuristic simulator outputs; Week 6 controlled known-answer
-scenarios validate selected cases but do not prove general causal attribution.
+- **Course:** SWE497 Software Engineering Graduation Project I, Fall 2026-2027
+- **Author:** Kagan Sahin (220513375)
+- **Instructor:** Dr. Fatma Kuzey Edes Huyal
+- **Status:** Week 8 - implemented, tested (37 passing tests) and verified in a
+  clean environment; report nearly complete. Week 9 live demonstration remains.
+- **Language:** English
+- **Confidentiality:** all data and results are fictional synthetic output. No
+  real company data, schema, derived parameters or performance claims.
 
-## Objective
+## Problem
 
-Develop a framework that can:
+A replenishment outcome depends on demand forecasts, business rules and
+warehouse stock. A forecast-accuracy number alone cannot explain whether a lost
+sale or overstock came from the forecast, a rule such as pack size or minimum
+stock, or a stock limitation. Teams need that distinction to direct improvement
+work to the right place.
 
-1. **Generate a realistic synthetic retail world** - stores, products,
-   warehouse stock, sales history, and a hidden future with known true demand
-   - using only general retail domain knowledge, never any confidential data.
-2. **Produce forecasts through a pluggable interface** - a built-in
-   error-injection emulator (for controlled, self-validating experiments) and,
-   optionally, a real forecasting model trained on the synthetic history.
-3. **Simulate rule-based replenishment** - turn forecasts into distribution
-   decisions through business rules (minimum stock, pack size, warehouse
-   availability).
-4. **Measure decision quality** - compute forecast-accuracy metrics (WAPE,
-   MAPE, bias) and classify forecast-vs-shipped deviations by cause (model
-   error, stock constraint, rule constraint, other), validated with
-   known-answer tests before being applied to any forecaster.
-5. **Visualize** - present results by store, product category, and season in
-   an interactive dashboard.
+## Objectives
 
-## Target Users
+1. Generate a deterministic synthetic world with history and hidden future
+   demand (FR-01).
+2. Produce forecasts through a pluggable interface, with a controlled
+   error-injection emulator for known-answer testing (FR-02).
+3. Simulate replenishment decisions under minimum-stock, pack-size and finite
+   warehouse-stock constraints (FR-04).
+4. Measure WAPE, MAPE and bias with store/category/season/store-product
+   breakdowns and outcome indicators (FR-05).
+5. Assign and summarize heuristic deviation causes: stock constraint, rule
+   constraint, model error or other (FR-06).
+6. Provide an interactive dashboard with store/category/date filters (FR-07).
 
-- Retail analytics and planning teams who need to know where a replenishment
-  system performs well or poorly.
-- Category managers and demand planners who monitor stock health for their
-  product ranges.
-- ML engineers who maintain forecasting models and need systematic feedback.
+The optional real statistical/ML forecaster (FR-03) is **not implemented**;
+the emulator is the built-in, deliberately controllable forecaster.
 
-## Technologies
+## Main Features
 
-- Python 3.12
-- NumPy / pandas (synthetic data generation and processing)
-- Streamlit 1.67.0 (interactive dashboard)
-- Python standard-library `unittest` (testing)
-- Git & GitHub (version control)
-- Optional statistical/ML forecaster: planned, not implemented
+- Seeded, parameterized world generation (stores, products, history, horizon).
+- History-only forecasting: future true demand never reaches the forecaster.
+- Known forecast-error injection (bias, noise variance, seasonal drift).
+- Replenishment simulation with shipments, sales, lost sales, stock-outs and
+  overstock, plus documented heuristic cause labels.
+- Metrics with segment drill-downs and cause summaries.
+- One shared pipeline (`run_pipeline`) behind both the CLI and the dashboard.
+- 37 automated tests, including hand-calculated metrics and controlled
+  known-answer scenarios.
 
-No database connector is required: the current pipeline uses generated in-memory
-data only, and no dataset files are committed. Technologies may evolve during
-the project.
+## Architecture
 
-## Features and Status
+![Final integrated system architecture](docs/design/architecture.png)
 
-- FR-01: Seeded synthetic retail world generation - implemented
-- FR-02: Pluggable forecaster interface and error-injection emulator - implemented
-- FR-03: Optional real forecasting model - not implemented
-- FR-04: Rule-based replenishment simulation - implemented
-- FR-05: WAPE/MAPE/bias metrics by segment - implemented
-- FR-06: Heuristic deviation-cause labels; controlled known-answer cases passed, general causality not established
-- FR-07: Interactive dashboard with store, category, and date filters - implemented
+`run_pipeline(PipelineConfig)` passes in-memory pandas DataFrames through five
+components: Synthetic World Generator -> Forecaster -> Replenishment Simulator
+-> Evaluation Framework -> CLI/Dashboard. The simulator receives forecasts,
+true demand, catalog and warehouse stock; the evaluator consumes its outcome
+table. There is no database, external API or data file.
 
-## Scope
+The known-answer self-validation loop is documented in
+[Figure 3.2](docs/design/emulator-selfvalidation.png); editable diagram source
+is in `docs/design/`. Requirement-to-component-to-test mapping is in the
+[project report, Section 38](docs/report_draft.md).
 
-The first version includes the synthetic world generator, emulator,
-replenishment simulator, evaluation framework, and dashboard. Selected known-answer cases
-have been tested; broader attribution remains limited. No real or confidential
-data, or parameters derived from it, are used. Excluded: modifying a production
-replenishment engine, automatic model retraining, real-time streaming analysis,
-customer-level analysis, and price optimization. The full specification with
-non-functional requirements, user stories, and milestones is in
-`docs/requirements.md`; planned work is tracked in
-[GitHub Issues](https://github.com/KaganxSahin/replenishment-decision-quality/issues).
+## Technology Stack
 
-## Installation and Reproducibility
+| Layer | Technology |
+|---|---|
+| Language | Python 3.12.10 |
+| Data | NumPy 2.5.3, pandas 3.0.6 |
+| UI | Streamlit 1.67.0 |
+| Tests | Standard-library `unittest`, Streamlit `AppTest` |
+| Environment | venv, pip, Git; verified on Windows 11 |
 
-Tested on Windows 11 with Python 3.12.10 and Git for Windows. Required libraries
-are pinned in `requirements.txt`: NumPy 2.5.3, pandas 3.0.6 and Streamlit 1.67.0
-(transitive dependencies are resolved by pip). A normal consumer laptop is
-sufficient; no GPU, database, external data file, API key or `.env` file is used.
-`.env.example` contains only placeholders for a possible, out-of-scope future
-data-source connection; do not copy or configure it for this application.
+## Installation
+
+Tested on Windows 11 with Python 3.12.10 and Git for Windows. A normal consumer
+laptop is sufficient; no GPU, database, external data file, API key or `.env`
+file is used. `.env.example` contains only placeholders for a possible,
+out-of-scope future data-source connection; do not copy or configure it for
+this application.
 
 From a terminal, clone the repository and enter the **repository root**:
 
@@ -123,32 +110,49 @@ Linux/macOS:
 source .venv/bin/activate
 ```
 
-Then install and run the integrated pipeline:
+Then install the dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
+```
+
+## Configuration
+
+Runtime parameters are CLI flags or dashboard sidebar controls; there is no
+configuration file to edit.
+
+| Parameter | Demo default | Notes |
+|---|---|---|
+| `--seed` | 42 | Same seed and parameters reproduce identical results |
+| `--stores` / `--products` | 10 / 200 | Fast demo defaults |
+| `--history-days` | 365 | Historical sales window |
+| `--future-days` | 28 | Evaluation horizon |
+| `--start-date` | 2024-01-01 | World start date |
+| `--forecast-bias`, `--forecast-variance`, `--seasonal-drift` | 0.0, 0.01, 0.1 | Emulator error injection |
+| `--minimum-stock` | 1 | Replenishment rule |
+
+The separate NFR-01 performance benchmark scenario uses 30 stores, 300 products
+and 730 days; it is not the interactive default.
+
+## Running
+
+Integrated pipeline (all stages, in memory):
+
+```bash
 python -m src.rdq --seed 42
 ```
 
-A smaller demonstration for a quick installation check:
+Smaller demonstration for a quick installation check:
 
 ```bash
 python -m src.rdq --seed 42 --stores 2 --products 3 --history-days 28 --future-days 2
 ```
 
-Expected output includes the table names and row counts, SHA-256 hashes, three
-sample forecasts, simulation outcomes, segment metrics, and a cause summary.
-For the small run, the world contains 168 historical and 12 future rows, with
-12 forecasts and 12 simulation outcomes. All values are synthetic; future
-true-demand samples are withheld from CLI output. Default demo settings are
-10 stores, 200 products, 365 historical days and 28 future days. The separate
-NFR-01 benchmark scenario uses 30 stores, 300 products and 730 days.
-
-Run all tests from the repository root:
-
-```bash
-python -m unittest discover -s tests -v
-```
+Expected output includes table names and row counts, SHA-256 hashes, sample
+forecasts, simulation outcomes, segment metrics and a cause summary. For the
+small run: 168 historical and 12 future rows, with 12 forecasts and 12
+simulation outcomes. All values are synthetic; future true-demand samples are
+withheld from CLI output. Use `--help` for all options.
 
 Launch the interactive dashboard:
 
@@ -158,95 +162,142 @@ python -m streamlit run src\rdq\dashboard.py --server.address 127.0.0.1 --server
 
 On Linux/macOS, use forward slashes: `src/rdq/dashboard.py`. Open the local
 address printed by Streamlit (normally `http://127.0.0.1:8501`). The dashboard
-runs the same shared pipeline and exposes run settings, store/category/date
-filters, metrics, cause summaries and simulation records.
+exposes run settings, store/category/date filters, metrics, cause summaries
+and simulation records.
 
-### Common installation issues
+## Tests
 
-- **Package installation:** internet access or a populated local package cache
-  is needed only for dependency installation. Once installed, the application
-  reads no external data files and requires no configured service.
-- **New venv without pip:** run `python -m ensurepip --upgrade`, then repeat
-  the dependency installation.
-- **`No module named src`:** use the commands above from the repository root;
-  do not run `python -m src.rdq` from inside `src` or another directory.
-- **Different Python:** use Python 3.12 as tested; other versions/platforms
-  have not been verified. Recreate `.venv` if it points to another interpreter.
-- **Dashboard address in use:** change `--server.port` and open the printed URL.
+Run all tests from the repository root:
 
-### Week 7 clean-environment evidence
+```bash
+python -m unittest discover -s tests -v
+```
 
-On 25 November 2026 the repository was freshly cloned at commit `8740ff5`, a
-new virtual environment was created, and dependencies were installed from
-`requirements.txt`. CLI, dashboard/AppTest and the full suite passed after one
-integration correction. The dashboard previously failed when executed by
-`AppTest` outside the repository root; deriving the project root from the script
-location fixed it. The final suite contains 37 tests. A peer was unavailable,
-so this was a developer-led clean-environment check, not an independent test.
+Current result: **37 tests passed**. Coverage includes synthetic-world
+invariants, forecaster behavior, simulator conservation and cause scenarios,
+hand-calculated metrics, dashboard filters, CLI/integration, same-seed
+reproducibility and a generator performance check. Detailed case tables:
+[testing-week-06.md](docs/testing-week-06.md).
 
-See [reproducibility results](docs/reproducibility-week-07.md),
-[terminal evidence](evidence/week-07/reproducibility-check.txt), and
-[37-test output](evidence/week-07/reproducibility-tests.txt). The attempted
-all-socket guard blocked AppTest's own Windows loopback socketpair; it does not
-establish OS-level offline operation. No independent peer, browser-based
-dashboard, or OS-isolated offline test is claimed.
+## Usage Examples
 
-Week 5 evidence: [pipeline output](evidence/week-05/pipeline-run.txt),
-[repeat run](evidence/week-05/pipeline-run-repeat.txt),
-[byte comparison](evidence/week-05/repeatability-check.txt), and
-[test results](evidence/week-05/tests.txt). The comparison reports no differences
-for identical seed-42 runs in the recorded environment. The Week 4 generator
-demonstration remains available at [first run](evidence/week-04/run-1.txt),
-[second run](evidence/week-04/run-2.txt), and
-[comparison](evidence/week-04/comparison.txt).
+```bash
+# Reproduce the documented demo run
+python -m src.rdq --seed 42
 
-The generated history is still a simplified demand-based series and does not
-model historical stock-outs or replenishment. Warehouse availability is a
-single opening snapshot that depletes during the simulated horizon; replenishment
-inflows are not modeled. Cause labels use a deterministic heuristic; controlled
-known-answer cases passed, but this does not establish general causality. An
-OS-isolated offline run including the dashboard remains unverified. The optional
-real forecaster is not implemented. `.venv/` is ignored by Git; installation requires
-package-index access or a local package cache.
+# Inject 20% systematic overforecasting
+python -m src.rdq --seed 42 --forecast-bias 0.2
 
-## Current Status
+# Tighten the minimum-stock rule
+python -m src.rdq --seed 42 --minimum-stock 5
+```
 
-The Week 6 validation suite ran 33 tests successfully. Controlled isolated and
-combined cause scenarios, hand-calculated metrics, repeatability and dashboard
-filters passed. The generator produced 6,570,000 historical rows for 30 stores,
-300 products and 730 days in 0.607 seconds on the recorded machine. The Python
-socket-guarded small-pipeline check does not replace an OS-isolated offline test.
-See the [test report](docs/testing-week-06.md), [Stage 4](docs/development-stage-4.md),
-[Week 6 progress](docs/weekly-progress/week06.md), [test output](evidence/week-06/tests.txt)
-and [measured checks](evidence/week-06/checks.txt).
+In the dashboard, change the seed or injection sliders to regenerate the run,
+then use store/category/date filters to inspect a segment. Cause labels follow
+documented simulator precedence (stock -> rule -> model -> other); they are
+heuristic, not independent causal inference.
 
-A 25 November pre-Week-7 review fixed two post-submission defects (lost sales
-from an underforecast were mislabeled `rule constraint` when the minimum-stock
-rule had actually raised shipments, and a partially selected dashboard date
-range raised a `TypeError`), added three regression tests, and reran the full
-36-test suite successfully ([correction record](docs/testing-week-06.md),
-[retest log](evidence/week-06/post-submission-fix-retest.txt)).
+## Screenshots and Demo Evidence
 
-The Week 5 prototype implements the synthetic generator, pluggable forecaster
-contract with its built-in error-injection emulator, replenishment simulation,
-initial evaluation metrics and heuristic cause summaries, and a Streamlit
-dashboard. The default seed-42 run produced 730,000 historical rows, 56,000
-forecasts, and 56,000 simulation records. Same-seed CLI output matched byte for
-byte in the recorded environment.
+Captured 1 December 2026 from the real running system (seed 42, demo defaults).
+Raw terminal text is preserved under `evidence/week-08/`.
 
-See the [Week 5 architecture-to-implementation comparison](docs/design/architecture-comparison-week5.md),
-[Stage 2 record](docs/development-stage-2.md), [Stage 3 record](docs/development-stage-3.md),
-and [Week 5 progress record](docs/weekly-progress/week05.md). The report contains
-the Week 4 generator evidence and the current Week 5 implementation, environment,
-technical boundaries, and next steps.
+![Dashboard overview: filters, metrics, cause chart and forecast comparison](assets/screenshots/dashboard-overview.png)
 
-Week 3 architecture and technical design are documented in `docs/design/`:
+*Dashboard overview (seed 42): WAPE 59.7%, MAPE 51.4%, bias +7.1%, lost sales
+65,200 for this synthetic run.*
 
-- [High-level architecture diagram](docs/design/architecture.png) (Figure 3.1)
-  and the [self-validation / known-answer loop](docs/design/emulator-selfvalidation.png)
-  (Figure 3.2), with editable sources. These are conceptual diagrams and some
-  routes require later correction, as noted in the report.
-- [Design decisions](docs/design/design-decisions.md) - traceability,
-  component sheet, data flow, risks, ADR-01 / ADR-02.
-- [Component interfaces](docs/design/component-interfaces.md) - forecaster
-  interface and data dictionary.
+![Dashboard filtered to one store](assets/screenshots/dashboard-filtered.png)
+
+*Store-1 filter applied; headline metrics and charts recompute from the
+filtered records.*
+
+![Cause summary, outcome indicators and segment metrics](assets/screenshots/dashboard-details.png)
+
+*Cause summary with lost-sales shares, stock-out/overstock indicators and
+segment metric table.*
+
+![Pipeline terminal output](assets/screenshots/cli-output.png)
+
+*CLI stage output with row counts and checksums (captured terminal text
+rendered as an image; original in `evidence/week-08/cli-run.txt`).*
+
+![All 37 tests pass](assets/screenshots/test-results.png)
+
+*Full automated test output (`evidence/week-08/tests.txt`).*
+
+## Repository Structure
+
+```text
+replenishment-decision-quality/
++- src/rdq/                 # Application code
+|  +- generator.py          # FR-01 synthetic world generator
+|  +- forecaster.py         # Forecaster protocol + error-injection emulator
+|  +- simulator.py          # FR-04/FR-06 replenishment and cause labels
+|  +- evaluation.py         # FR-05 metrics and cause summaries
+|  +- pipeline.py           # Shared integrated pipeline
+|  +- dashboard.py          # FR-07 Streamlit dashboard
+|  +- __main__.py           # CLI entry point
++- tests/                   # unittest suite (37 tests)
++- docs/
+|  +- report_draft.md       # Graduation project report (Sections 1-42)
+|  +- requirements.md       # Numbered FR/NFR, use cases, constraints, milestones
+|  +- project_scope.md      # Scope and exclusions
+|  +- design/               # Final architecture diagrams and design decisions
+|  +- testing-week-06.md    # Detailed test cases and results
+|  +- reproducibility-week-07.md  # Clean-environment R01-R06 results
+|  +- development-stage-*.md# Weekly development process records
+|  +- weekly-progress/      # Weekly progress records
+|  +- weekly_log.md         # Consolidated weekly log
++- evidence/                # Real terminal outputs and check scripts
++- assets/screenshots/      # Captured dashboard/pipeline/test images
++- requirements.txt         # Pinned direct dependencies
++- .env.example             # Inactive placeholders for future integration only
++- README.md
+```
+
+## Known Limitations
+
+- Synthetic evidence only; no real retailer performance is claimed or implied.
+- Cause attribution is a documented priority heuristic, not independent causal
+  inference; overlapping real-world causes may not be separated correctly.
+- Simplified world: no historical stock-outs in history, no warehouse inflows,
+  lead times or store priorities.
+- No trained forecasting model (optional FR-03 not implemented).
+- Verified on one Windows 11 / Python 3.12.10 machine; no independent peer
+  test; OS-isolated offline dashboard operation not established; performance
+  figure is a single generator-only measurement.
+
+## Future Improvements
+
+1. Add a real statistical/ML forecaster behind the `Forecaster` protocol.
+2. Model historical stock-outs, warehouse inflows, lead times and priorities.
+3. Strengthen cause attribution with independently validated methods.
+4. Independent peer and OS-isolated offline verification; broader performance
+   measurements across machines and the full pipeline.
+5. Optional company-controlled local integration, without exporting data.
+
+## Documentation and Development Records
+
+- [Graduation project report](docs/report_draft.md) - Sections 1-42, including
+  requirements traceability (38), final visual evidence (39), consolidated
+  limitations (40), conclusion/future work (41) and references (42).
+- [Requirements and milestones](docs/requirements.md) |
+  [Project scope](docs/project_scope.md)
+- [Testing report](docs/testing-week-06.md) |
+  [Reproducibility results](docs/reproducibility-week-07.md)
+- Development stages: [1](docs/development-stage-1.md) -
+  [5](docs/development-stage-5.md)
+- Weekly records: [weekly log](docs/weekly_log.md) and `docs/weekly-progress/`
+- Terminal evidence: `evidence/week-04/` through `evidence/week-08/`
+- Annotated references: [references.md](docs/references.md)
+
+## Author and References
+
+**Kagan Sahin** - SWE497 Software Engineering Graduation Project I,
+Altinbas University, 2026-2027.
+
+Academic basis: Makridakis et al. (2020), *The M4 Competition*; Hyndman &
+Koehler (2006), *Another look at measures of forecast accuracy*. Technical
+references (Python, NumPy, unittest, Streamlit, Git) are listed with links in
+[docs/references.md](docs/references.md).

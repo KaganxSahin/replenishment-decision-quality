@@ -116,3 +116,15 @@ tests, and reran the full 36-test suite successfully. See the
 | Evidence | [R01–R06](reproducibility-week-07.md), [terminal check](../evidence/week-07/reproducibility-check.txt), [test output](../evidence/week-07/reproducibility-tests.txt). |
 | Commit | [095dd9f](https://github.com/KaganxSahin/replenishment-decision-quality/commit/095dd9f): integration correction; [43d7d1c](https://github.com/KaganxSahin/replenishment-decision-quality/commit/43d7d1c): reproducibility guide and evidence. |
 | Next week | Final report/README, screenshots and presentation preparation. |
+
+## Week 8 - Report Finalization and Visual Evidence
+
+| Field | Actual record |
+|---|---|
+| Week | 8 (1 December 2026) |
+| Tasks completed | Finalized report (Sections 1-42) with final diagrams, requirements traceability, visual evidence, limitations, conclusion/future work and references; professional README with embedded screenshots; real dashboard/CLI/test evidence captured. |
+| Problems and solutions | Week 3 diagrams did not match the implemented system: redrawn with corrected data flow and explicit scope notes. Screenshot capture initially kept all stores selected and the dropdown open: capture script corrected and screenshots retaken. |
+| Tests performed | 37 tests passed again; live Chrome dashboard capture verified; CLI rerun with seed 42; dashboard filter changes confirmed in screenshots. |
+| Evidence | [Report Sections 38-42](report_draft.md), [week08.md](weekly-progress/week08.md), `assets/screenshots/`, `evidence/week-08/`. |
+| Commit | To be recorded after publication. |
+| Next week | Final testing, live end-to-end and self-validation demonstration, submission. |
