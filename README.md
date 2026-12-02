@@ -295,7 +295,7 @@ replenishment-decision-quality/
 - Development stages: [1](docs/development-stage-1.md) -
   [5](docs/development-stage-5.md)
 - Weekly records: [weekly log](docs/weekly_log.md) and `docs/weekly-progress/`
-- Terminal evidence: `evidence/week-04/` through `evidence/week-08/`
+- Terminal evidence: `evidence/week-04/` through `evidence/week-09/`
 - Annotated references: [references.md](docs/references.md)
 
 ## Author and References

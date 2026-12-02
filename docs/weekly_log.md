@@ -138,5 +138,5 @@ tests, and reran the full 36-test suite successfully. See the
 | Final verification | 37/37 tests passed in fresh clone; live dashboard verified; seven SHA-256 checksums identical across two environments; no secrets found. |
 | Problems and solutions | No unresolved failures; no application defect found in the final audit. |
 | Evidence | [Final audit](../evidence/week-09/final-audit.md), [demonstration materials](demonstration-week-09.md), [week09.md](weekly-progress/week09.md). |
-| Commit | To be recorded after publication. |
+| Commit | [4632ee5](https://github.com/KaganxSahin/replenishment-decision-quality/commit/4632ee5): final audit, report and demonstration materials; final publication records committed separately. |
 | Next step | Student submits on the course platform and presents the live demonstration; LinkedIn post optional. |

@@ -9,5 +9,5 @@
 | Problems and solutions | No unresolved failures. Evidence-only documentation work; no application defect found in the final audit. |
 | Evidence | [Final audit](../../evidence/week-09/final-audit.md), `evidence/week-09/final-cli.txt`, `final-tests.txt`, `final-dashboard-live.png`, [demonstration materials](../demonstration-week-09.md). |
 | Limitations carried into submission | Developer-led verification only; no OS-isolated offline dashboard proof; FR-03 not implemented; heuristic rather than causal attribution; single generator-only performance measurement. |
-| Commit | To be recorded after publication. |
+| Commit | [4632ee5](https://github.com/KaganxSahin/replenishment-decision-quality/commit/4632ee5): final audit, report and demonstration materials; final publication records committed separately. |
 | Next step | Course-platform submission and live demonstration by the student; optional LinkedIn publication at the student's discretion. |
