@@ -14,8 +14,9 @@ evaluation framework with CLI and Streamlit dashboard outputs.
 - **Course:** SWE497 Software Engineering Graduation Project I, Fall 2026-2027
 - **Author:** Kagan Sahin (220513375)
 - **Instructor:** Dr. Fatma Kuzey Edes Huyal
-- **Status:** Week 8 - implemented, tested (37 passing tests) and verified in a
-  clean environment; report nearly complete. Week 9 live demonstration remains.
+- **Status:** Final (Week 9) - implemented, tested (37 passing tests) and
+  verified in two independent clean environments with identical output
+  checksums; final report and demonstration materials included.
 - **Language:** English
 - **Confidentiality:** all data and results are fictional synthetic output. No
   real company data, schema, derived parameters or performance claims.
@@ -240,7 +241,7 @@ replenishment-decision-quality/
 |  +- __main__.py           # CLI entry point
 +- tests/                   # unittest suite (37 tests)
 +- docs/
-|  +- report_draft.md       # Graduation project report (Sections 1-42)
+|  +- report_draft.md       # Final graduation project report (Sections 1-43)
 |  +- requirements.md       # Numbered FR/NFR, use cases, constraints, milestones
 |  +- project_scope.md      # Scope and exclusions
 |  +- design/               # Final architecture diagrams and design decisions
@@ -279,9 +280,14 @@ replenishment-decision-quality/
 
 ## Documentation and Development Records
 
-- [Graduation project report](docs/report_draft.md) - Sections 1-42, including
+- [Graduation project report](docs/report_draft.md) - Sections 1-43, including
   requirements traceability (38), final visual evidence (39), consolidated
-  limitations (40), conclusion/future work (41) and references (42).
+  limitations (40), conclusion/future work (41), references (42) and the final
+  technical audit (43).
+- [Demonstration materials](docs/demonstration-week-09.md) - demo plan,
+  60-120 second technical pitch, CV entry and LinkedIn draft (not published).
+- [Final technical audit](evidence/week-09/final-audit.md) - second
+  clean-environment verification of the demonstration commit.
 - [Requirements and milestones](docs/requirements.md) |
   [Project scope](docs/project_scope.md)
 - [Testing report](docs/testing-week-06.md) |

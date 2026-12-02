@@ -128,3 +128,15 @@ tests, and reran the full 36-test suite successfully. See the
 | Evidence | [Report Sections 38-42](report_draft.md), [week08.md](weekly-progress/week08.md), `assets/screenshots/`, `evidence/week-08/`. |
 | Commit | [eaa5a47](https://github.com/KaganxSahin/replenishment-decision-quality/commit/eaa5a47): diagrams and evidence; [c2ce15f](https://github.com/KaganxSahin/replenishment-decision-quality/commit/c2ce15f): final report/README. |
 | Next week | Final testing, live end-to-end and self-validation demonstration, submission. |
+
+## Week 9 - Final Audit, Demonstration and Submission
+
+| Field | Actual record |
+|---|---|
+| Week | 9 (2 December 2026) |
+| Tasks completed | Second clean-environment audit of the demonstration commit; security scan; report finalized (Section 43); demo plan, technical pitch, CV entry, LinkedIn draft; Week 9 submission document; final report DOCX/PDF; desktop submission folder. |
+| Final verification | 37/37 tests passed in fresh clone; live dashboard verified; seven SHA-256 checksums identical across two environments; no secrets found. |
+| Problems and solutions | No unresolved failures; no application defect found in the final audit. |
+| Evidence | [Final audit](../evidence/week-09/final-audit.md), [demonstration materials](demonstration-week-09.md), [week09.md](weekly-progress/week09.md). |
+| Commit | To be recorded after publication. |
+| Next step | Student submits on the course platform and presents the live demonstration; LinkedIn post optional. |

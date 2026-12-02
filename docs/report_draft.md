@@ -3,15 +3,15 @@
 **Project:** Replenishment Decision Quality: A Simulation-Based Evaluation and
 Monitoring Framework for ML-Driven Retail Stock Distribution
 **Author:** Kagan Sahin
-**Date:** Updated 1 December 2026 (Week 8, nearly complete)
+**Date:** Final version, 2 December 2026 (Week 9)
 
-> Status: the system is implemented, tested (37 passing tests) and verified in a
-> clean environment. Sections 1-12 record the Week 1-2 definition, Sections
-> 13-17 the Week 3 design (Section 15 now presents the final implemented
-> architecture), Sections 18-37 the Week 4-7 implementation and validation
-> history. Sections 38-42 provide the Week 8 requirements traceability, final
-> visual evidence, consolidated limitations, conclusion/future work, and
-> references. Remaining work is limited to the Week 9 live demonstration.
+> Status: final. The system is implemented, tested (37 passing tests) and
+> verified in two independent clean environments with identical output
+> checksums. Sections 1-12 record the Week 1-2 definition, Sections 13-17 the
+> design (Section 15 presents the final implemented architecture), Sections
+> 18-37 the Week 4-7 implementation and validation history, Sections 38-42 the
+> Week 8 traceability, visual evidence, limitations, conclusion and references,
+> and Section 43 the Week 9 final technical audit and demonstration materials.
 
 ## 1. Introduction
 
@@ -1001,10 +1001,16 @@ computes WAPE, MAPE and bias with segment breakdowns and summarizes heuristic
 cause labels; and both a CLI and an interactive dashboard present the results.
 Correctness was checked with 37 automated tests, including hand-calculated
 metrics and controlled known-answer scenarios; three post-release defects were
-found, fixed and regression-tested; installation was verified from a fresh
-GitHub clone. The system's value is therefore a working, inspectable evaluation
-methodology and reference implementation rather than a production monitoring
-tool.
+found, fixed and regression-tested; installation was verified from fresh
+GitHub clones in two separate environments, and the final audit (Section 43)
+confirmed that both environments produce identical SHA-256 checksums for every
+pipeline table. The strongest verified result is therefore not a single
+accuracy number but reproducible correctness: 37/37 passing tests and identical
+outputs across independent installations. The system's value is a working,
+inspectable evaluation methodology and reference implementation rather than a
+production monitoring tool; its most important limitation is that cause
+attribution remains a documented heuristic rather than independently validated
+causal inference.
 
 Future work: (1) implement the optional real forecaster (statistical or
 LightGBM) behind the existing `Forecaster` protocol and compare it with the
@@ -1034,3 +1040,36 @@ Full annotations are in [references.md](references.md).
   test discovery and controlled fixtures.
 - [T4] Git project, *git-clone documentation*. Clean-environment baseline.
 - [T5] Streamlit, *Streamlit documentation*. Dashboard and `AppTest` testing.
+
+## 43. Final Technical Audit and Demonstration (Week 9)
+
+On 2 December 2026 the exact demonstration version (commit `9df226c`) was
+audited in a second clean environment: fresh GitHub clone, new virtual
+environment, `pip install -r requirements.txt`, `pip check` clean. The main use
+case ran end to end (730,000 history rows; 56,000 future/forecast/outcome
+rows), all 37 tests passed (15.203 s), and the live dashboard rendered in
+Chrome with the expected metrics. All seven SHA-256 table checksums are
+identical to the 1 December run on the original machine, demonstrating
+cross-environment reproducibility. A security scan of source, configuration and
+commit history found no real passwords, API keys, tokens or private keys; the
+only match is the empty `DB_PASSWORD=` placeholder in `.env.example` for a
+future, out-of-scope integration. Full record:
+[final-audit.md](../evidence/week-09/final-audit.md), with `final-cli.txt`,
+`final-tests.txt` and `final-dashboard-live.png` in the same directory.
+
+Demonstration materials are in [demonstration-week-09.md](demonstration-week-09.md):
+an 8-minute live demonstration plan (problem, architecture, live CLI and
+dashboard, testing with the real attribution challenge, results and
+limitations), a 60-120 second technical pitch, a CV-ready project entry and a
+LinkedIn-ready draft post (not published). Local screenshots and captured
+terminal outputs serve as backup if the live environment fails.
+
+The final submission package consists of this report (PDF), the public GitHub
+repository with complete source code and professional README, the final
+architecture diagrams, five development-stage records, testing and
+reproducibility evidence, final screenshots, demonstration materials, the CV
+entry, the LinkedIn draft and the technical pitch. Known limitations carried
+into submission are unchanged (Section 40): developer-led verification on one
+OS/Python configuration, no OS-isolated offline dashboard proof, optional
+FR-03 not implemented, and heuristic rather than causal attribution. No
+unresolved failures remain and no false passes are claimed.
